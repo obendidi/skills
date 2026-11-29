@@ -26,7 +26,8 @@ Evaluate each lens against the anchor. **Skip any lens that does not serve the r
    - What is the **rawest source material** (logs, traces, raw tables, ground truth) instead of pre-digested summaries?
    - What **real field instruments** (database, statistical model, profiler, simulator, solver) replace prose or toy heuristics?
    - What **outside judge** (executable test, holdout data, replay harness — never self-grading) proves the result is right, and what is the **hard physical/theoretical target** instead of a timid tweak?
-3. **Range (adjacent fields by method, never roleplay)** — Strip the domain noun down to its core **verb** (what mechanism is actually being performed under what constraints). Name 1–2 unrelated fields that solve that verb at scale and extract the **concrete technique or red-team check** they run. Never ask for persona roleplay ("write like X"); import what X actually computes or verifies.
+3. **Range (adjacent fields by method, never roleplay)** — Strip the domain noun down to its core **verb** (mechanism + constraints), then name 1–2 unrelated fields solving that verb at scale.
+   - Extract the **concrete technique or red-team check** they run; never ask for persona roleplay ("write like X") — import what X actually computes or verifies.
 
 ## 3. Let the user pick the dial (hard stop)
 

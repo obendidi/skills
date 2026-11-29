@@ -10,11 +10,11 @@ Falsification-driven loop for uncharted problems, hard bugs, and performance or 
 ## Modes
 
 - **Standard (`lab`, `spike`, hard bugs — default)**: 2–3 rounds for hard bugs, flakes, and localized regressions. Run Steps 1–6 below directly.
-- **Deep / Autoresearch (`deep lab`, `autoresearch`, `research loop`, `overnight lab`, or open-ended multi-round metric goals)**: Load [`references/deep-loop.md`](references/deep-loop.md) before Step 1. Adds a worktree-safe `$LAB_DIR` state folder, a 3-angle literature & codebase survey before coding, multi-round frontier evolution on a `lab/<slug>` branch, an automated stall-breaker, and non-stop execution rules.
+- **Deep / Autoresearch (`deep lab`, `autoresearch`, `research loop`, `overnight lab`, open-ended metric goals)**: Load [`references/deep-loop.md`](references/deep-loop.md) before Step 1 for `$LAB_DIR` state, 3-angle Phase 0 survey, multi-round `lab/<slug>` evolution, stall-breaker, and non-stop rules.
 
 ## 1. Question card & budget
 
-If an `ambition` Reframed Brief or confirmed decisions from a finished `grill-me` session exist in this thread, inherit their goal, constraints, and out-of-scope guardrails — map rawest inputs and instruments onto Gate 0, and map any outside judge onto Signal (or Step 6 holdout if it is a holdout). Before fanning out or spending compute, state in ≤8 lines:
+Inherit any `ambition` Reframed Brief or finished `grill-me` decisions (map raw inputs/instruments to Gate 0 and outside judge to Signal/Step 6 holdout). State in ≤8 lines before fanning out:
 - **Decision**: what choice or fix this informs.
 - **Signal**: the exact metric or red/green symptom and acceptance threshold.
 - **Control**: base commit SHA and baseline measurement.
@@ -29,7 +29,7 @@ If an `ambition` Reframed Brief or confirmed decisions from a finished `grill-me
 Build or name **one fast, runnable command** (failing test, replay script, curl, benchmark, profiler, or telemetry query) and run it on the control before generating hypotheses:
 - **Red-capable & calibrated**: fails on the exact symptom or prints `METRIC=<value>` deterministically. For flakes, raise repro rate with stress/loops first; for noisy timing/ML benchmarks, run 2–3× on control to record the noise floor (`±δ`) and require candidates to beat control beyond `±δ`.
 - **Rawest source & real instruments**: run on raw logs, traces, or representative dev inputs rather than pre-digested summaries (never the promotion holdout), and use real field instruments (profiler, solver, statistical test, simulator) instead of toy proxies.
-- **Minimised, shared & locked**: strip unrelated inputs/steps until every remaining piece is load-bearing. Commit any new test/fixture on a working branch as the control SHA (or put external replay scripts in shared scratch storage by absolute path) so clean worktrees have it; workers may never edit tests, fixtures, tolerances, or the eval harness.
+- **Minimised, shared & locked**: strip unrelated steps until every piece is load-bearing. Commit new tests/fixtures on a working branch as the control SHA (or keep external replay scripts in shared scratch by absolute path); workers may never edit tests, fixtures, tolerances, or the eval harness.
 - **Redacted**: scrub secrets (`<REDACTED>`) before showing commands or outputs.
 - **No harness, no theories**: if you cannot build a runnable signal, stop, list what you tried, and ask the user for traces, fixtures, or access.
 
@@ -38,7 +38,7 @@ Build or name **one fast, runnable command** (failing test, replay script, curl,
 Generate **3–5 falsifiable hypotheses** (`If X, changing Y produces Z`) rooted in the underlying mechanism and hard invariants — include at least one structural change alongside incremental tweaks. Show the ranked list to the user (don't block if they are AFK or in Deep mode).
 
 Isolate each experiment from the committed control (or current frontier commit in Deep mode):
-- **Multi-provider / worktree harnesses** (e.g. T3 Code `orchestrator_capabilities` + `delegate_task` with `isolation: "worktree"`, selecting seats per `council` § Seats — fallback if absent: 1 top-generation flagship per distinct provider at `high` effort; or Claude Code `Agent` with `isolation: "worktree"`): assign each delegate a **distinct hypothesis or failure mode** (never 3 copies of the same generic prompt).
+- **Multi-provider / worktree harnesses**: select seats per `council` § Seats (fallback: 1 flagship per distinct provider at `high` effort) and launch parallel worktrees (`delegate_task` with `isolation: "worktree"` in T3 Code; `Agent` with `isolation: "worktree"` in Claude Code). Give each seat a **distinct hypothesis** (never duplicate prompts).
 - **Single-provider fallback**: state single-provider mode explicitly and test distinct hypotheses via fresh subagent worktrees or sequential `git worktree` checkouts from the same base SHA.
 - Pass the exact eval command and require a ≤15-line reply: hypothesis, commit/diff summary (`+added/-removed`), command run, raw output/numbers, and lesson learned.
 

@@ -42,21 +42,15 @@ Define tokens once in CSS variables (`:root` + `.dark`) and map them via Tailwin
 **Default neutral + workbench palette** *(override when a codebase or brief defines its own)*:
 - **Light (`:root`)**: white canvas (`oklch(1 0 0)`), cool-slate ink (`oklch(0.129 0.042 264.695)`), soft muted surfaces (`oklch(0.968 0.007 247.896)`), hairline borders (`oklch(0.929 0.013 255.508)`), muted ink (`oklch(0.554 0.046 257.417)`), radius `0.625rem`.
 - **Dark (`.dark`)**: editor-grade neutral dark — `#1E1E1E` canvas, `#252526` cards/sidebar/popovers, `#2A2D2E` hover/muted, `#454545` borders, `#3C3C3C` inputs, `#CCCCCC` foreground, `#CCCCCCB3` muted text, `#0E639C` primary action, `#007FD4` focus ring.
-- **Semantic status contracts**: Every status (`success`, `warning`, `info`, `destructive`) ships paired solid (`--x` + `--x-foreground`) and subtle pill (`--x-subtle` + `--x-subtle-foreground` + `--x-border`) tokens. In dark mode, derive subtle surfaces with `color-mix(in srgb, <accent> 14%, var(--background))` and interactive row tints with `color-mix(in srgb, var(--foreground) 3%, transparent)`.
+- **Semantic status contracts**: Each status (`success`, `warning`, `info`, `destructive`) ships solid (`--x` + `--x-foreground`) and subtle pill (`--x-subtle` + `--x-subtle-foreground` + `--x-border`) tokens.
+  - In dark mode, derive subtle surfaces with `color-mix(in srgb, <accent> 14%, var(--background))` and hover tints with `color-mix(in srgb, var(--foreground) 3%, transparent)`.
 - **No AI color reflexes**: Do not reach for warm cream (`#F4F1EA`) + terracotta (`#D97757`) or near-black + neon purple/acid-green glow unless asked.
 
 ## 4. Typography, Controls & Motion
 
-- **Typography**:
-  - Use 1 versatile sans family (or at most 2 clearly distinct families). Do not add a 3rd monospace font for numbers, prices, or durations — use `tabular-nums` on the body font (reserve monospace for actual code, IDs, or logs).
-  - Lock at most **3 body text sizes** below the page title (`4` only in dense multi-column tables); differentiate hierarchy with weight and muted color rather than extra pixel steps. Keep prose `<= 65–80ch` and never place `< 13px` text as primary above-the-fold copy.
-  - Use **sentence case** for labels, tabs, and table headers — avoid tracked-out `ALL CAPS` eyebrows.
-- **Controls & primitives**:
-  - Prefer accessible primitives (Radix / shadcn) and a single crisp icon set (e.g. Lucide `size-4`).
-  - Use non-button selection controls (segmented toggles, tabs, switches, `<select>`, combobox) for modes and filters rather than walls of bordered buttons.
-  - Reserve rounded pills (`rounded-full px-2 py-0.5 text-xs font-medium`) for real semantic state (e.g. `completed`, `failed`, `running`) — never decorative tags, fake `"LIVE"` dots, or `01 / 02` prefixes on non-sequential headings.
-- **Motion**:
-  - Motion answers user action (opening, expanding, confirming), never idle decoration. Keep transitions brisk (`140ms–240ms`, ease-out), name explicit CSS properties (never `transition: all`), and honor `@media (prefers-reduced-motion: reduce)`.
+- **Typography**: Use 1 versatile sans family (max 2 distinct); use `tabular-nums` on the body font for numbers (monospace only for code, IDs, or logs). Lock ≤3 body sizes below the page title (`4` in dense tables), keep prose `<= 65–80ch`, avoid `< 13px` primary copy, and use **sentence case** (no `ALL CAPS` eyebrows).
+- **Controls & primitives**: Prefer accessible primitives (Radix/shadcn) and one icon set (e.g. Lucide `size-4`). Use tabs, switches, segmented controls, or comboboxes instead of button walls. Reserve pills (`rounded-full px-2 py-0.5 text-xs font-medium`) for real semantic state — never decorative tags, fake `"LIVE"` dots, or `01/02` prefixes.
+- **Motion**: Answer user action (open, expand, confirm), never idle decoration. Keep transitions brisk (`140ms–240ms`, ease-out), name explicit CSS properties (never `transition: all`), and honor `prefers-reduced-motion: reduce`.
 
 ## 5. UI Copy
 

@@ -10,10 +10,11 @@ In T3 Code, use the `pull_request_*`, `ci_*`, and `watch_pull_request` tools; el
 ## 1. Filing
 
 - Check if a PR already exists for the branch; inspect the local diff against the base branch to verify it matches the goal.
+- **One concern per PR & pre-push self-review**: isolate auth, security, or unrelated subsystems into separate PRs before filing, and run a cold self-review (`review` rubric) on the diff before pushing.
 - Follow repo title conventions (check recent merged PRs). Lead with the user-visible outcome, not implementation mechanics.
 - Open the description with the problem in plain words, then briefly explain the fix — never open with a file-by-file inventory.
 - Check title, body, quotes, and attachments for secrets or private details.
-- Open a non-draft PR by default (unless a draft was requested) so review bots and CI run, then automatically move to §3 Babysitting (skip babysitting only for draft PRs or when told "open and stop").
+- Open a non-draft PR by default (unless a draft was requested) so review bots and CI run, then move to §3 Babysitting. Only skip babysitting for draft PRs or when told "open and stop" ("open N PRs" still watches CI until green).
 
 ## 2. Commenting on GitHub
 

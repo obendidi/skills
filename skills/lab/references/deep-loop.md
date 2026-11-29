@@ -125,7 +125,8 @@ Before promoting `lab/<slug>` (Step 6 of [`SKILL.md`](../SKILL.md)):
 1. Re-run the **full un-minimised test/benchmark/holdout suite** against the same-day control baseline.
 2. Run `review` — or a 2-seat `council` excluding the winning provider — targeting **benchmark-overfitted hotfixes, reward hacking, and bloat**.
 3. If the repo's main checkout has `output/research/README.md`, copy durable write-ups and `ledger.tsv` to `output/research/<topic>/` before deleting `$LAB_DIR`.
-4. Report the `ledger.tsv` summary and verified control-vs-winner metrics first. If promotion is in scope, re-implement the minimal winning diff on the target branch with a regression test and clean up throwaway worktrees (`lab/<slug>` and `$LAB_DIR` once confirmed).
+4. Lead the report with **plain-English user or product impact** (what changes and concrete examples), placing the `ledger.tsv` summary and verified control-vs-winner metrics underneath.
+5. Before promoting any new heuristic threshold or aggregate query into product code, run a 1-pass calibration check on recent real data (fire rate/volume for thresholds; `EXPLAIN` or representative-volume timing for queries). Then re-implement the minimal winning diff on the target branch with a regression test and clean up throwaway worktrees (`lab/<slug>` and `$LAB_DIR` once confirmed).
 
 ## 8. Host Tips for Unattended Multi-Hour Runs
 
