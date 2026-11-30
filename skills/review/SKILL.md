@@ -17,7 +17,7 @@ Read-only review of a change from the perspective of the engineer who will own i
 ## 2. Review Dimensions (in Priority Order)
 
 1. **Correctness & spec alignment**: Bugs, broken callers, unhandled edge cases (empty, zero, timezone, partial failure), requirements from the spec/issue that are missing or wrong, and unintended scope creep.
-2. **Value & adoption (is it worth it?)**: Does this actually solve the root problem, or is it solving the wrong/low-value problem? If it introduces a new user-facing surface, workflow, or tool, can adoption and real usage be observed (logs, metrics, events), or is it shipping blind?
+2. **Value & adoption (is it worth it?)**: Does this actually solve the root problem, or is it solving the wrong/low-value problem? If it introduces a new user-facing surface, workflow, or tool, can adoption and real usage be observed (logs, metrics, events), or is it shipping blind? Check the change's own impact claims (timings, frequency, who hit it) against logs or usage; an unchecked claim is `unknown` and is said so in the summary.
 3. **Security & data safety (high-confidence only)**: Trace data flow across the codebase before flagging.
    - Distinguish **attacker-controlled input** (params, headers, cookies, uploads, URL segments, other users' data) from **server-controlled config** (env vars, settings, constants) and framework mitigations (ORM parameterization, auto-escaping).
    - Flag exploitable injection, auth/authz bypass, SSRF, secrets, or data-loss hazards (swallowed errors, wrong write order, missing transactions). Skip theoretical warnings and test-only noise.
