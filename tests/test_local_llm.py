@@ -6,6 +6,7 @@ import importlib.machinery
 import importlib.util
 import io
 import json
+import os
 import sys
 import types
 import unittest
@@ -17,9 +18,10 @@ SCRIPT_PATH = Path(__file__).resolve().parent.parent / "skills" / "local-llm" / 
 
 
 def _load_local_llm():
-    # Stub httpx and openai if running under bare stdlib python3 without uv deps.
-    injected = {}
-    if "httpx" not in sys.modules:
+    stubs: dict[str, types.ModuleType] = {}
+    try:
+        import httpx  # noqa: F401
+    except ImportError:
         httpx_mod = types.ModuleType("httpx")
 
         class _DummyClient:
@@ -33,10 +35,11 @@ def _load_local_llm():
                 return False
 
         httpx_mod.Client = _DummyClient
-        sys.modules["httpx"] = httpx_mod
-        injected["httpx"] = httpx_mod
+        stubs["httpx"] = httpx_mod
 
-    if "openai" not in sys.modules:
+    try:
+        import openai  # noqa: F401
+    except ImportError:
         openai_mod = types.ModuleType("openai")
 
         class _APIStatusError(Exception):
@@ -50,13 +53,13 @@ def _load_local_llm():
 
         openai_mod.APIStatusError = _APIStatusError
         openai_mod.OpenAI = _DummyOpenAI
-        sys.modules["openai"] = openai_mod
-        injected["openai"] = openai_mod
+        stubs["openai"] = openai_mod
 
-    loader = importlib.machinery.SourceFileLoader("local_llm_mod", str(SCRIPT_PATH))
-    spec = importlib.util.spec_from_loader("local_llm_mod", loader)
-    mod = importlib.util.module_from_spec(spec)
-    loader.exec_module(mod)
+    with mock.patch.dict(sys.modules, stubs):
+        loader = importlib.machinery.SourceFileLoader("local_llm_mod", str(SCRIPT_PATH))
+        spec = importlib.util.spec_from_loader("local_llm_mod", loader)
+        mod = importlib.util.module_from_spec(spec)
+        loader.exec_module(mod)
     return mod
 
 
@@ -64,6 +67,18 @@ MOD = _load_local_llm()
 
 
 class LocalLlmTests(unittest.TestCase):
+    def setUp(self):
+        self._env_patch = mock.patch.dict(os.environ, {}, clear=False)
+        self._env_patch.start()
+        os.environ.pop("LOCAL_LLM_MODEL", None)
+        os.environ.pop("OLLAMA_HOST", None)
+        self._host_patch = mock.patch.object(MOD, "DEFAULT_HOST", "http://127.0.0.1:11434")
+        self._host_patch.start()
+
+    def tearDown(self):
+        self._host_patch.stop()
+        self._env_patch.stop()
+
     def test_normalize_host(self):
         self.assertEqual(MOD.normalize_host(""), "http://127.0.0.1:11434")
         self.assertEqual(MOD.normalize_host("0.0.0.0"), "http://127.0.0.1:11434")
@@ -93,11 +108,10 @@ class LocalLlmTests(unittest.TestCase):
                         ]
                     )
 
-        with mock.patch.dict("os.environ", {}, clear=False):
-            self.assertEqual(MOD.resolve_model(FakeClient(), None), "qwen2.5:7b")
-            with self.assertRaises(RuntimeError):
-                MOD.resolve_model(FakeClient(), "llama3:cloud", allow_cloud=False)
-            self.assertEqual(MOD.resolve_model(FakeClient(), "llama3:cloud", allow_cloud=True), "llama3:cloud")
+        self.assertEqual(MOD.resolve_model(FakeClient(), None), "qwen2.5:7b")
+        with self.assertRaises(RuntimeError):
+            MOD.resolve_model(FakeClient(), "llama3:cloud", allow_cloud=False)
+        self.assertEqual(MOD.resolve_model(FakeClient(), "llama3:cloud", allow_cloud=True), "llama3:cloud")
 
     def test_parse_json_output_and_schema(self):
         schema = {
@@ -190,6 +204,40 @@ class LocalLlmTests(unittest.TestCase):
                     timeout=10.0,
                 )
 
+    def test_v1_501_response_format_and_reasoning_effort_fallback(self):
+        class FakeAPIError(MOD.APIStatusError):
+            def __init__(self, status_code: int):
+                Exception.__init__(self, f"HTTP {status_code}")
+                self.status_code = status_code
+
+        calls = []
+
+        def fake_create(**kwargs):
+            calls.append(dict(kwargs))
+            if "response_format" in kwargs:
+                raise FakeAPIError(501)
+            if "reasoning_effort" in kwargs:
+                raise FakeAPIError(501)
+            return types.SimpleNamespace(
+                choices=[types.SimpleNamespace(message=types.SimpleNamespace(content='{"ok": true}'))]
+            )
+
+        fake_client = types.SimpleNamespace(
+            chat=types.SimpleNamespace(completions=types.SimpleNamespace(create=fake_create)),
+            models=types.SimpleNamespace(
+                list=lambda: types.SimpleNamespace(data=[types.SimpleNamespace(id="qwen2.5:7b")])
+            ),
+        )
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(MOD, "make_client", return_value=fake_client), redirect_stdout(out), redirect_stderr(err):
+            rc = MOD.main(["--model", "qwen2.5:7b", "--no-think", "--json", "ping"])
+        self.assertEqual(rc, 0, err.getvalue())
+        self.assertEqual(json.loads(out.getvalue()), {"ok": True})
+        self.assertEqual(len(calls), 3)
+        self.assertIn("response_format", calls[0])
+        self.assertNotIn("response_format", calls[1])
+        self.assertNotIn("reasoning_effort", calls[2])
+
     def test_main_rejects_remote_host(self):
         err = io.StringIO()
         with redirect_stderr(err):
@@ -198,7 +246,6 @@ class LocalLlmTests(unittest.TestCase):
         self.assertIn("Refusing non-loopback", err.getvalue())
 
     def test_main_non_raw_does_not_call_model_dump_json(self):
-        # Regression test from ablation failure mode: non-raw runs must not eagerly serialize raw SDK responses.
         class MinimalResp:
             choices = [types.SimpleNamespace(message=types.SimpleNamespace(content='{"ok": true}'))]
 

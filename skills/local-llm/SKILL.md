@@ -19,7 +19,7 @@ Resolve `LOCAL_LLM="<skill-dir>/scripts/local-llm"` from this `SKILL.md`'s direc
 "$LOCAL_LLM" --help   # authoritative flag reference
 ```
 
-Key safety defaults enforced in code (`tests/test_local_llm.py`): loopback-only (`--allow-remote` required otherwise), skips `*embed*` and `*-cloud`/`:cloud` models (`--allow-cloud` required otherwise), rejects non-finite `NaN`/`Infinity`, and falls back to prompt-enforced JSON + schema validation on HTTP `400`/`422`/`501`.
+Key safety defaults enforced in code: loopback-only (`--allow-remote` required otherwise), skips `*embed*` and `*-cloud`/`:cloud` models (`--allow-cloud` required otherwise), rejects non-finite `NaN`/`Infinity`, and falls back to prompt-enforced JSON + schema validation on HTTP `400`/`422`/`501`.
 
 ## Examples
 

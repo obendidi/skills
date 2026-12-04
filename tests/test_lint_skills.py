@@ -33,6 +33,34 @@ class LintSkillsTests(unittest.TestCase):
             self.assertIn("broken relative link", joined)
             self.assertIn("README.md missing skill table links", joined)
 
+    def test_catches_unquoted_colon_multiline_budget_escape_and_license_without_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            # 1. Invalid unquoted ': ' YAML
+            s1 = t / "skills" / "bad-yaml"
+            s1.mkdir(parents=True)
+            (s1 / "SKILL.md").write_text(
+                "---\nname: bad-yaml\ndescription: Foo: bar baz\n---\n# Body\n", encoding="utf-8"
+            )
+            # 2. Plain multi-line scalar exceeding 340 B + LICENSE without SOURCE + ../ link escape
+            s2 = t / "skills" / "multi"
+            s2.mkdir(parents=True)
+            long_cont = "a" * 340
+            (s2 / "SKILL.md").write_text(
+                f"---\nname: multi\ndescription: Short line\n  {long_cont}\n---\n[escape](../../../etc/passwd)\n",
+                encoding="utf-8",
+            )
+            (s2 / "LICENSE").write_text("MIT\n", encoding="utf-8")
+            (t / "README.md").write_text(
+                "[a](skills/bad-yaml/SKILL.md) [b](skills/multi/SKILL.md)\n", encoding="utf-8"
+            )
+
+            errors = "\n".join(lint_skills.lint_repo(t))
+            self.assertIn("invalid YAML", errors)
+            self.assertIn("max 340 B", errors)
+            self.assertIn("without SOURCE", errors)
+            self.assertIn("escapes repo root", errors)
+
 
 if __name__ == "__main__":
     unittest.main()

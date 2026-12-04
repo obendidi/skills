@@ -1,6 +1,6 @@
 ---
 name: ambition
-description: Anchored pre-flight brief reframing using Altitude, Depth, and Range without scope creep. Use for "ambition", "more ambitious", "ambition check", "reframe this brief", or "goal beyond the goal" before feature or lab.
+description: Anchored pre-flight brief reframing using Altitude, Depth, and Range without scope creep. Use for "ambition", "more ambitious", "ambition check", "reframe this brief", "deepen this brief", or "goal beyond the goal" before feature or lab.
 ---
 
 # Ambition (Anchored Reframe)

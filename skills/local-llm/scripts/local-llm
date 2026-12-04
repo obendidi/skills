@@ -418,7 +418,7 @@ def main(argv: list[str]) -> int:
                     try:
                         resp = client.chat.completions.create(**kwargs)
                     except APIStatusError as exc2:
-                        if exc2.status_code in (400, 422) and "reasoning_effort" in kwargs:
+                        if exc2.status_code in (400, 422, 501) and "reasoning_effort" in kwargs:
                             kwargs.pop("reasoning_effort", None)
                             resp = client.chat.completions.create(**kwargs)
                         else:

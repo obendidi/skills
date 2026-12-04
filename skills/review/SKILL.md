@@ -1,6 +1,10 @@
 ---
 name: review
-description: Code review of a diff, commit, branch, or PR: correctness & spec, value/adoption, high-confidence security, elegance vs. hotfix, scale/tests, and anti-bloat. Use for "review this", "code review", "review my PR", "is this over-engineered", or "cleaner way".
+description: >-
+  Code review of a diff, commit, branch, or PR: correctness & spec, value &
+  adoption, high-confidence security, elegance vs. hotfix, scale/tests, and
+  anti-bloat. Use for "review this", "code review", "review my PR", "review
+  the last commit", "is this over-engineered", or "cleaner way".
 ---
 
 # Review
