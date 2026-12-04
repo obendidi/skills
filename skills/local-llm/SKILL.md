@@ -1,73 +1,40 @@
 ---
 name: local-llm
-description: Run local Ollama or OpenAI-compatible CLI tasks for private OCR/vision, bulk classification, and strict JSON extraction at zero API cost. Use when offloading repetitive extraction, triage, or private document/receipt/invoice/screenshot OCR to a local model via Ollama or running free batch JSON extraction; not for interactive coding or over 32k context reasoning.
+description: Run local Ollama or OpenAI-compatible CLI tasks for private OCR/vision, bulk classification, and strict JSON extraction at zero API cost. Use for local receipt/PDF/screenshot OCR or batch JSON triage; not for interactive coding or >32k context reasoning.
 ---
 
 # Local LLM CLI (`ollama`)
 
-Run fast, zero-cost, private local inference through Ollama (or any OpenAI-compatible local server) using the bundled PEP 723 `uv` script (`scripts/local-llm` inside this skill's directory).
+Run fast, zero-cost, private local inference via the bundled PEP 723 `uv` script (`scripts/local-llm` inside this skill's directory).
 
-## When to Use (and When Not To)
+- **Use for**: local vision/OCR on private files, high-volume `$0` classification/triage/JSON extraction, and prompt testing.
+- **Do not use for**: interactive coding, multi-file refactoring, or >32k context reasoning.
 
-- **Use for**:
-  - Local **vision / OCR** on private receipts, invoices, rendered PDFs, or screenshots without sending files to cloud APIs.
-  - High-volume **$0 background classification, tagging, triage, or JSON extraction** in scripts and batch jobs.
-  - Unlimited free local testing of structured-extraction prompts.
-- **Do NOT use for**:
-  - Interactive coding, multi-file refactoring, or long-context reasoning (>32k tokens) — use your primary coding model instead.
+## Setup & Flags
 
-## Step 1: Resolve Script Path & Check Availability
-
-Resolve `LOCAL_LLM="<skill-dir>/scripts/local-llm"` from this `SKILL.md`'s directory so commands work from any project directory, then run:
+Resolve `LOCAL_LLM="<skill-dir>/scripts/local-llm"` from this `SKILL.md`'s directory, then check server availability (in restricted sandboxes, retry with localhost network permission before declaring Ollama unavailable):
 
 ```bash
 "$LOCAL_LLM" --check
+"$LOCAL_LLM" --help   # authoritative flag reference
 ```
 
-- Exits `0` with installed/loaded models when reachable at `http://127.0.0.1:11434`, or `2` if unavailable.
-- Defaults to `$LOCAL_LLM_MODEL` or the first local non-embedding chat model (`*embed*` and `*-cloud` are skipped unless `--allow-cloud`). Non-loopback `OLLAMA_HOST`/`--host` endpoints are refused (even on `--check`, with proxies/redirects disabled) unless `--allow-remote` is passed.
-- Requires `uv` and localhost access — in restricted sandboxes (Codex, Cursor), retry with escalated/network permission before declaring Ollama unavailable.
+Key safety defaults enforced in code (`tests/test_local_llm.py`): loopback-only (`--allow-remote` required otherwise), skips `*embed*` and `*-cloud`/`:cloud` models (`--allow-cloud` required otherwise), rejects non-finite `NaN`/`Infinity`, and falls back to prompt-enforced JSON + schema validation on HTTP `400`/`422`/`501`.
 
-## Common Usage
-
-### Text prompt or piped stdin
+## Examples
 
 ```bash
+# Text classification from stdin
 "$LOCAL_LLM" --no-think "Classify this note into work, personal, or finance" < note.txt
-```
 
-### Deterministic JSON extraction
-
-```bash
-cat email.txt | "$LOCAL_LLM" \
-  --no-think --temperature 0 --json \
+# Deterministic JSON extraction
+cat email.txt | "$LOCAL_LLM" --no-think --temperature 0 --json \
   --system "Return JSON with keys: category, urgency (low|med|high), summary." \
   "Triage this email"
-```
 
-### Strict JSON Schema + local vision OCR
-
-```bash
-"$LOCAL_LLM" \
-  --model qwen2.5vl \
-  --no-think --temperature 0 \
+# Strict JSON Schema + local vision OCR (stdin stays untouched unless --stdin is passed)
+"$LOCAL_LLM" --model qwen2.5vl --no-think --temperature 0 \
   --schema '{"type":"object","properties":{"vendor":{"type":"string"},"total":{"type":"number"}},"required":["vendor","total"]}' \
   --image /path/to/receipt.jpg \
   "Extract vendor and total from this receipt"
 ```
-
-### Plain image transcription
-
-```bash
-"$LOCAL_LLM" --model qwen2.5vl --image /path/to/screenshot.png "Transcribe all visible text verbatim."
-```
-
-## Key Flags & Behavior
-
-- `--no-think` / `--think`: maps to `reasoning_effort` (`none` / `medium`) on `/v1` and `think` on Ollama `/api/chat`.
-- `-m, --model <name>`: override model (`LOCAL_LLM_MODEL` env also supported; pass `--allow-cloud` only when intentionally targeting a `*-cloud` tag).
-- `--stdin`: force reading piped stdin alongside `--image` (by default `--image` calls leave stdin untouched so `while read` batch loops work cleanly).
-- `--num-ctx <int>`: override Ollama context window via native `/api/chat` (errors explicitly on non-Ollama `/v1` servers).
-- `--raw`: print the full JSON API response (including usage and timing fields).
-- `OLLAMA_HOST` / `--host`: override server URL (normalizes bare `127.0.0.1:11434` and `0.0.0.0`; works with LM Studio, vLLM, or llama.cpp `/v1` servers; pass `--allow-remote` when intentionally targeting a non-loopback host).
-- **Structured-output fallback & validation**: retries HTTP `400`/`422`/`501` `response_format` rejections (such as Ollama MLX `501` or vLLM/LM Studio schema limits) with prompt-enforced JSON, rejects non-finite `NaN`/`Infinity`, and validates `type`, `required`, `properties`, `items`, and `enum` against `--schema`.

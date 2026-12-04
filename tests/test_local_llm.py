@@ -197,6 +197,25 @@ class LocalLlmTests(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertIn("Refusing non-loopback", err.getvalue())
 
+    def test_main_non_raw_does_not_call_model_dump_json(self):
+        # Regression test from ablation failure mode: non-raw runs must not eagerly serialize raw SDK responses.
+        class MinimalResp:
+            choices = [types.SimpleNamespace(message=types.SimpleNamespace(content='{"ok": true}'))]
+
+        fake_client = types.SimpleNamespace(
+            chat=types.SimpleNamespace(
+                completions=types.SimpleNamespace(create=lambda **kw: MinimalResp())
+            ),
+            models=types.SimpleNamespace(
+                list=lambda: types.SimpleNamespace(data=[types.SimpleNamespace(id="qwen2.5:7b")])
+            ),
+        )
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(MOD, "make_client", return_value=fake_client), redirect_stdout(out), redirect_stderr(err):
+            rc = MOD.main(["--model", "qwen2.5:7b", "--json", "ping"])
+        self.assertEqual(rc, 0, err.getvalue())
+        self.assertEqual(json.loads(out.getvalue()), {"ok": True})
+
 
 if __name__ == "__main__":
     unittest.main()

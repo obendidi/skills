@@ -12,7 +12,7 @@ from pathlib import Path
 CORE_WORKFLOW_SKILLS = {"ambition", "quick", "feature", "lab", "review", "council", "pr"}
 MAX_CORE_LINES = 75
 MAX_LINE_CHARS = 700
-MAX_DESC_BYTES = 500
+MAX_DESC_BYTES = 340
 
 SECRET_PATTERNS = [
     re.compile(r"sk-[A-Za-z0-9]{20,}"),
