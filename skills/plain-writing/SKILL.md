@@ -1,6 +1,6 @@
 ---
 name: plain-writing
-description: Write clear, understated, concrete technical reference prose for PRs, RFCs, READMEs, changelogs, and engineering updates without AI filler or marketing fluff. Use when drafting or editing technical docs, PR descriptions, RFCs, READMEs, or release notes (use editorial-writing for blog/launch articles, and humanizer to polish existing prose).
+description: Write clear, understated, concrete technical reference prose for PRs, RFCs, READMEs, changelogs, and engineering updates without AI filler. Use for technical docs, PRs, RFCs, or release notes (use editorial-writing for blog posts).
 ---
 
 # Plain Technical Writing

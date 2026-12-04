@@ -1,6 +1,10 @@
 ---
 name: review
-description: Quality, security, elegance, and value review of a code change, commit, branch, or pull request. Checks correctness and spec alignment, whether the change is worth it and tracks adoption, design elegance vs. brute-force hotfix, high-confidence security and data safety, scale, tests, and bloat. Use when the user asks to "review this", "code review", "review my PR", "review the last commit", "is this over-engineered", or "is there a cleaner way".
+description: >-
+  Code review of a diff, commit, branch, or PR: correctness & spec, value &
+  adoption, high-confidence security, elegance vs. hotfix, scale/tests, and
+  anti-bloat. Use for "review this", "code review", "review my PR", "review
+  the last commit", "is this over-engineered", or "cleaner way".
 ---
 
 # Review

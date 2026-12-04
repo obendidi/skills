@@ -1,6 +1,6 @@
 ---
 name: editorial-writing
-description: Write human-friendly technical blog posts, engineering notes, and launch articles that lead with a clear story in ordinary language and keep heavy technical reference in the README or expandable notes. Use whenever drafting, structuring, or rewriting a technical blog post, dev.to/Substack/company engineering article, or public project launch write-up where readers should understand the problem and why it matters before seeing charts, benchmarks, or code.
+description: Write story-first technical blog posts, engineering notes, and launch articles in plain language, keeping heavy reference tables in the README. Use when drafting or rewriting a blog post, Substack/dev.to article, or launch write-up.
 ---
 
 # Editorial Technical Writing

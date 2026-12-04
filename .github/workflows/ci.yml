@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install PyYAML for strict frontmatter lint
+        run: python3 -m pip install --quiet pyyaml
+      - name: Lint skills
+        run: python3 scripts/lint_skills.py
+      - name: Verify npx skills installer parses all skills
+        run: |
+          expected=$(find skills -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d ' ')
+          out=$(NO_COLOR=1 npx --yes skills@1.10.1 add "$PWD" --list 2>&1 | sed -E 's/\x1b\[[0-9;]*m//g')
+          echo "$out"
+          if echo "$out" | grep -q "SKILLS_SKILL_SKIPPED"; then
+            echo "FAIL: skills CLI skipped one or more skills" >&2
+            exit 1
+          fi
+          echo "$out" | grep -q "Found $expected skills"
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
