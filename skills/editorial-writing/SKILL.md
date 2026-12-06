@@ -36,6 +36,7 @@ Read the title, opening paragraph, and every section lead aloud. If a capable en
 - **Title**: lead with the reader's problem or outcome, not a list of acronyms or licenses.
 - **Code budget**: at most 1 or 2 short commands that a reader can grasp in three seconds. Move full APIs and SDK migrations to linked docs.
 - **No acronym piles**: introduce a tool by what it lets you do, not by listing five model IDs and four algorithm names in sentence one.
+- **No prompt/process leakage or decorative emojis**: skip build-stack trivia, brief slogans, "in this post I will…" scaffolding, and emoji prefixes (`🚀`, `✨`, `💡`) on headings or bullets unless the tooling itself is the story.
 - **Respect the reader's judgment**: show real benchmarks, honest context, and clear tradeoffs so readers decide for themselves whether the tool fits, rather than lecturing them with boilerplate "When NOT to use this" checklists (keep real safety or compatibility caveats when they prevent silent mistakes).
 
 ## Before / After Examples
@@ -54,6 +55,6 @@ Read the title, opening paragraph, and every section lead aloud. If a capable en
 
 ## Final Check Before Publishing
 
-1. **Humanizer pass**: run the `humanizer` skill (if installed) over the finished prose to strip AI tells (dashes kept only at the writer's sample rate, not-X-but-Y staging, bold-colon lists, stock AI words, one-line closers) while preserving the writer's voice if a sample was provided.
+1. **Humanizer pass**: run the `humanizer` skill (if installed) over the finished prose to strip AI tells (dashes kept only at the writer's sample rate, not-X-but-Y staging, bold-colon lists, stock AI words and performative verbs like *elevate/supercharge/unleash/unlock*, one-line closers) while preserving the writer's voice if a sample was provided.
 2. **README offload check**: scan every table, code block, and bullet list. If a detail is reference material rather than part of the story, replace it with one plain sentence and a link to the README or docs.
 3. **Truth and link check**: verify every rounded narrative claim matches the exact chart/source data, and verify every linked doc and embedded image URL resolves.
