@@ -9,7 +9,7 @@ For refactors, multi-service work, contract/schema changes, or features where ge
 
 ## 1. Recon (read-only)
 
-Read the affected modules, callers, contracts, tests, and repo conventions before asking anything. Don't ask questions the codebase already answers, and flag broken or mismatched existing patterns rather than copying them.
+Read the affected modules, callers, contracts, tests, and repo conventions before asking anything. For shared contracts (schemas, wire formats, tokenizers/vocabs), grep every downstream consumer and in-process cache across the repo. Don't ask questions the codebase already answers, and flag broken or mismatched existing patterns rather than copying them.
 Find evidence the problem happens (logs, usage, tickets); if there is none, say so in the plan's Goal line.
 
 ## 2. Align (max 2 rounds)
@@ -23,11 +23,11 @@ If an `ambition` Reframed Brief or confirmed decisions from a finished `grill-me
 
 Write a concise plan in chat (no committed spec file unless asked):
 - **Goal & non-goals**: what changes and what stays out of scope.
-- **Constraints & invariants**: list the hard limits and invariants that must never break; reuse existing repo abstractions unless one violates an invariant (and name which one).
+- **Constraints & invariants**: list the hard limits and invariants that must never break; prefer default-on winners over speculative opt-in flags, and reuse existing repo abstractions unless one violates an invariant (and name which one).
 - **Surfaces & contracts**: exact files, APIs, schemas, or migrations touched (and owners if cross-team).
 - **Tradeoffs**: 2–3 viable options only when a real choice exists, with your recommendation.
 - **Slices**: ordered implementation steps, each with its concrete verification command.
-- **Risks & rollback**: failure modes, data/compat hazards, and how to revert safely.
+- **Risks & rollback**: failure modes, data/compat hazards (including live-pod skew during rolling deploys and fail-open paths), and how to revert safely.
 
 Use visual diagrams or inline previews (e.g. T3 `html_render` or Mermaid) when seeing beats reading.
 
