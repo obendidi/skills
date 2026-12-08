@@ -10,6 +10,7 @@ In T3 Code, use the `pull_request_*`, `ci_*`, and `watch_pull_request` tools; el
 ## 1. Filing
 
 - Check if a PR already exists for the branch; inspect the local diff against the base branch to verify it matches the goal.
+- In forks with an `upstream` remote, do not use `pull_request_create` (it has no `repository` parameter and can open against `upstream`); file with `gh pr create --repo <origin-owner/repo>`, then call `link_pull_request`.
 - **One concern per PR & pre-push self-review**: isolate auth, security, or unrelated subsystems into separate PRs before filing, and run a cold self-review (`review` rubric) on the diff before pushing.
 - Follow repo title conventions (check recent merged PRs). Lead with the user-visible outcome, not implementation mechanics.
 - Open the description with the problem in plain words, then briefly explain the fix — never open with a file-by-file inventory.
