@@ -28,5 +28,5 @@ Get explicit plan approval before editing, scaffolding or installing dependencie
 
 1. Verify each step before starting the next. When replacing code, move callers and retire the old path together when safe. Otherwise state what still needs to migrate. Use existing checks to enforce boundaries.
 2. Stop and revise the plan if you discover a new contract change, migration or wider impact. Seek approval for the new scope.
-3. Run a read-only `review` on the final diff. Check correctness, security, unnecessary complexity and missing tests. For auth, data, contracts or multiple services, offer an independent `council` critique at planning and review.
+3. Run one read-only `review` on the final diff, not on intermediate steps. Check correctness, security, unnecessary complexity and missing tests. `pr` reuses this review. For auth, data, contracts or multiple services, offer an independent `council` critique at planning and review.
 4. Use `pr` to ship only when asked.

@@ -14,7 +14,7 @@ Falsification-driven loop for uncharted problems, hard bugs, and performance or 
 
 ## 1. Question card & budget
 
-Inherit any `ambition` Reframed Brief or finished `grill-me` decisions (map raw inputs/instruments to Gate 0 and outside judge to Signal/Step 6 holdout). State in ≤8 lines before fanning out:
+Inherit any `ambition` Reframed Brief or finished `grill-me` decisions (map raw inputs/instruments to Gate 0 and outside judge to Signal/Step 6 holdout). State briefly before fanning out:
 - **Decision**: what choice or fix this informs.
 - **Signal**: the exact metric or red/green symptom and acceptance threshold.
 - **Control**: base commit SHA and baseline measurement.
@@ -22,7 +22,8 @@ Inherit any `ambition` Reframed Brief or finished `grill-me` decisions (map raw 
   - `read-only` (required in Plan mode or explicit read-only asks): stop after read-only recon/profiling and propose the harness + experiment plan for approval — do not create branches, commit fixtures, or edit files.
   - `benchmark-only`: run Gate 0 + isolated experiments, then stop with verified findings and clean up scratch worktrees (skip Step 6 promotion).
   - `experiment + promote`: run full loop through Step 6 clean promotion.
-- **Budget**: defaults are max **3 concurrent delegates**, max **2–3 rounds** (**8 rounds** in Deep mode), and **zero paid compute** (get explicit approval before paid GPU/cloud spend).
+- **Budget**: defaults are max **3 concurrent delegates**, max **2–3 rounds** (**8 rounds** in Deep mode), and **zero paid compute** (get explicit approval before paid GPU/cloud spend). These caps are backstops, not targets.
+- **Deadline**: the wall-clock end time and whether to finish fast or use the full time. Restate elapsed and remaining time with each ledger update.
 
 ## 2. Gate 0 — Harness & noise floor first
 
@@ -35,18 +36,17 @@ Build or name **one fast, runnable command** (failing test, replay script, curl,
 
 ## 3. Diverge in isolated worktrees
 
-Generate **3–5 falsifiable hypotheses** (`If X, changing Y produces Z`) rooted in the underlying mechanism and hard invariants — include at least one structural change alongside incremental tweaks. Show the ranked list to the user (don't block if they are AFK or in Deep mode).
+Generate falsifiable hypotheses (`If X, changing Y produces Z`), as many as the mechanism suggests, often 2–5, rooted in the underlying mechanism and hard invariants — include at least one structural change alongside incremental tweaks. Show the ranked list to the user (don't block if they are AFK or in Deep mode).
 
-Isolate each experiment from the committed control (or current frontier commit in Deep mode):
-- **Multi-provider / worktree harnesses**: select seats per `council` § Seats (fallback: 1 flagship per distinct provider at `high` effort) and launch parallel worktrees (`delegate_task` with `isolation: "worktree"` in T3 Code; `Agent` with `isolation: "worktree"` in Claude Code). Give each seat a **distinct hypothesis** (never duplicate prompts).
-- **Single-provider fallback**: state single-provider mode explicitly and test distinct hypotheses via fresh subagent worktrees or sequential `git worktree` checkouts from the same base SHA.
-- Pass the exact eval command and require a ≤15-line reply: hypothesis, commit/diff summary (`+added/-removed`), command run, raw output/numbers, and lesson learned.
+Isolate each experiment from the committed control (or current frontier commit in Deep mode). Run experiments in parallel only when they are independent and each eval takes minutes, not seconds: every delegate re-reads the same context, so fast evals are cheaper run yourself in sequence.
+- **Parallel worktrees**: select seats per `council` § Seats (fallback: 1 flagship per distinct provider at `high` effort) and launch worktrees (`delegate_task` with `isolation: "worktree"` in T3 Code; `Agent` with `isolation: "worktree"` in Claude Code). Give each seat a **distinct hypothesis** (never duplicate prompts).
+- **Sequential or single-provider**: test distinct hypotheses via sequential `git worktree` checkouts from the same base SHA, or fresh subagent worktrees; state single-provider mode when it applies.
+- Pass the exact eval command and require a short reply: hypothesis, commit/diff summary (`+added/-removed`), command run, raw output/numbers, and lesson learned.
 
 ## 4. Verify & cross-examine
 
 - **Never trust self-reported numbers**: the coordinator re-runs viable candidates' exact command in ranked order against the control baseline and verifies tests/fixtures/harness were untouched.
 - **Simplicity tie-breaker**: discard complex special-case diffs that only move the metric within `±δ`; prefer code-deleting simplifications at equal metric.
-- **Adversarial cross-check**: run `review` (or a fresh read-only subagent / `council` seat from a different provider than the winner) checking for benchmark-overfitted hotfixes, reward hacking, and broken callers.
 - **Kill losers fast**: cancel or discard branches that miss the threshold or stall (e.g. `task_cancel` in T3 Code).
 
 ## 5. Experiment ledger & stop rules
@@ -62,6 +62,8 @@ Track every run in one compact table:
 - **Hard stop**: stop once a verified result clears the threshold or the round cap hits. *"Inconclusive"* with verified numbers is a valid outcome.
 
 ## 6. Clean promotion
+
+Run one `review` (or a `council` seat from a different provider than the winner) on the final diff — the promoted one, or the winning candidate when not promoting — checking for benchmark-overfitted hotfixes, reward hacking, and broken callers.
 
 For benchmark/read-only runs, stop after reporting verified numbers and clean up scratch worktrees. When promotion is in scope, a winning spike only proves the approach:
 1. Re-implement the winner minimally on a clean branch with a regression test at the real call-site seam (if no seam exists, report that architectural gap).
