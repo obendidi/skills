@@ -1,6 +1,6 @@
 ---
 name: council
-description: Independent multi-provider code review or plan/RFC critique using the review rubric, with fast-tier and single-provider fallbacks. Use when the user says "council", "council of 2", "fast council", or "cheap council".
+description: Independent multi-provider code review or plan/RFC critique using the review rubric, with fast-tier and single-provider fallbacks. Use when the user says "council", "council of 2", "council of 3", "fast council", or "cheap council".
 ---
 
 # Council
@@ -11,8 +11,8 @@ Independent review by strong models from different providers, applying the `revi
 
 ### Multi-provider (when available)
 
-- **Default (`council`, up to 3 seats)**: 1 top-generation flagship per distinct model family (Claude, Codex, Antigravity) at `high` effort — never duplicate a family across providers or pad with older/smaller tiers. In T3 Code, resolve via `orchestrator_capabilities` and launch read-only `delegate_task` seats in parallel.
-- **`council of 2`**: two flagship providers, excluding the provider that authored the change (if only one non-author provider is available, pair it with a fresh same-provider subagent).
+- **Default (`council` or `council of 2`, 2 seats)**: two top-generation flagships from distinct model families at `high` effort, at least one from a provider that did not author the change (if only one non-author provider is available, pair it with a fresh same-provider subagent). Never duplicate a family across providers or pad with older/smaller tiers. In T3 Code, resolve via `orchestrator_capabilities` and launch read-only `delegate_task` seats in parallel.
+- **`council of 3` or named seats**: 1 flagship per distinct model family (Claude, Codex, Antigravity), or exactly the seats the user names. Only when the user asks.
 - **`fast council` / `cheap council`**: mid-tier fast models across 2–3 providers for routine PRs when flagship latency/cost is unnecessary.
 - **Unavailable / quota-limited providers**: if the user pinned a provider or model, report it instead of substituting. Otherwise, on quota/`429`, fill with a peer flagship from a healthy provider (or drop cleanly to 2 seats / single-provider fallback, noting the degradation in 1 line).
 
@@ -65,7 +65,8 @@ Seats already checked their findings against the source. Re-check only the findi
 
 ## Rounds & Report
 
-- Budget: **2 rounds** when iterating on fixes (3 only for an open `observed` blocker). Re-reviews use a fresh reviewer/delegate with the ledger of `fixed:`, `disagree:`, and `declined:` items, and check only the ledger and regressions: new findings in code the fixes added are follow-ups unless blocker.
+- Budget: **1 round**. Run a second only when the user asks to iterate or an `observed` blocker is still open after the fixes, and a third never without asking. Re-reviews use a fresh reviewer/delegate with the ledger of `fixed:`, `disagree:`, and `declined:` items, and check only the ledger and regressions: new findings in code the fixes added are follow-ups unless blocker.
 - Stop and propose a simpler cut when most findings target code the last round added, or the diff has grown by half since round 1.
+- Findings that would change a decision the user already made (a title, a headline number, wording they rewrote, a scope ruling) go back to the user as a question, never into the fix list.
 - Stop early when a round returns only nits. If disputed after 2 replies or budget ends, present both sides in 2–3 lines for the user to decide.
 - Report each seat's verdict per round, plus verified findings, disagreements, and follow-ups. Add to a PR description only if asked.

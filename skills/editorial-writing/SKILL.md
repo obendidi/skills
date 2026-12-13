@@ -7,7 +7,7 @@ description: Write story-first technical blog posts, engineering notes, and laun
 
 Write technical articles that read like a clear story from a builder, not a condensed README or benchmark dump. Readers should understand the problem in plain terms and know why they should care before they see a chart or a command.
 
-Use `plain-writing` for PRs, RFCs, READMEs, and changelogs where dense technical precision is the point. Use this skill for blog posts, launch write-ups, and engineering notes meant to be read end to end, and pair the final draft with `humanizer` to strip AI writing tells.
+Use `plain-writing` for PRs, RFCs, READMEs, and changelogs where dense technical precision is the point. Use this skill for blog posts, launch write-ups, and engineering notes meant to be read end to end.
 
 ## Core Principles
 
@@ -53,8 +53,12 @@ Read the title, opening paragraph, and every section lead aloud. If a capable en
 - *Before:* "Here is the HOTA Pareto frontier across DanceTrack, SportsMOT, MOT17, and MOT20."
 - *After:* "Drawing a box around a person in a single frame is simple. Keeping the same ID on that person when crowds cross paths or a camera pans is where trackers break down. Every tracker in the benchmark received the exact same detections from one default model, so the comparison isolates the tracking algorithms."
 
+## Decisions Log
+
+When a draft runs over several sessions or review rounds, keep a short `DECISIONS.md` beside it (or a section in its notes file): the title, headline numbers, framing and any wording the author rewrote by hand, each with the date it was settled. Read it before every edit. Do not change a logged decision on your own or because a reviewer suggested it; ask the author first, and log the answer.
+
 ## Final Check Before Publishing
 
-1. **Humanizer pass**: run the `humanizer` skill (if installed) over the finished prose to strip AI tells (dashes kept only at the writer's sample rate, not-X-but-Y staging, bold-colon lists, stock AI words and performative verbs like *elevate/supercharge/unleash/unlock*, one-line closers) while preserving the writer's voice if a sample was provided.
+1. **AI-tell pass**: strip AI writing tells from the finished prose (dashes kept only at the writer's sample rate, not-X-but-Y staging, bold-colon lists, stock AI words and performative verbs like *elevate/supercharge/unleash/unlock*, one-line closers) while preserving the writer's voice if a sample was provided.
 2. **README offload check**: scan every table, code block, and bullet list. If a detail is reference material rather than part of the story, replace it with one plain sentence and a link to the README or docs.
 3. **Truth and link check**: verify every rounded narrative claim matches the exact chart/source data, and verify every linked doc and embedded image URL resolves.
