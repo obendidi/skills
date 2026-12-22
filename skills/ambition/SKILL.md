@@ -1,41 +1,17 @@
 ---
 name: ambition
-description: Anchored pre-flight brief reframing using Altitude, Depth, and Range without scope creep. Use for "ambition", "more ambitious", "ambition check", "reframe this brief", "deepen this brief", or "goal beyond the goal" before feature or lab.
+description: Turn a messy, broad or narrow ask into the strongest version of what the user means, using parallel research across fields. Use for rough ideas, open questions, "dig deeper", "what am I missing", "more ambitious", or "goal beyond the goal".
 ---
 
-# Ambition (Anchored Reframe)
+# Ambition
 
-Raise the ceiling of a task, spec, or research goal **without going wild across unrelated dimensions**. Read-only: never edit files or expand scope until the user picks a dial.
+Find the best route to what the user is really after, including routes they wouldn't know to ask for. Stay read-only until they choose.
 
-## 1. Anchor first (stay grounded)
-
-Before proposing anything bigger, read any relevant local context and state in ≤4 lines:
-- **Real outcome**: what decision, capability, or measurable result the user actually wants.
-- **Hard constraints**: fixed deadlines, budget (`$0` compute unless stated), must-keep interfaces, or explicit non-goals.
-- **Current frame**: the task as stated today.
-
-If the real outcome or a hard constraint is unclear, ask **1 batched round** (≤3 numbered questions, each with a recommended default) and wait before reframing.
-
-## 2. Diagnose along 3 lenses (pick only what fits)
-
-Evaluate each lens against the anchor. **Skip any lens that does not serve the real outcome** (state `Skip — <reason>` rather than inventing scope):
-
-1. **Altitude (goal beyond the goal)** — *Skip for fixed deliverables or creative work.* Ask what happens *after* this task and whether a higher-leverage loop or system beats a one-off artifact (e.g. a durable pipeline or backtested early-warning check instead of a static report). Note any new workflow/data access it would require.
-2. **Depth (expert layer, not surface summary)** — Run the 4-part check:
-   - What would a top specialist do here that the current brief isn't asking for?
-   - What is the **rawest source material** (logs, traces, raw tables, ground truth) instead of pre-digested summaries?
-   - What **real field instruments** (database, statistical model, profiler, simulator, solver) replace prose or toy heuristics?
-   - What **outside judge** (executable test, holdout data, replay harness — never self-grading) proves the result is right, and what is the **hard physical/theoretical target** instead of a timid tweak?
-3. **Range (adjacent fields by method, never roleplay)** — Strip the domain noun down to its core **verb** (mechanism + constraints), then name 1–2 unrelated fields solving that verb at scale.
-   - Extract the **concrete technique or red-team check** they run; never ask for persona roleplay ("write like X") — import what X actually computes or verifies.
-
-## 3. Let the user pick the dial (hard stop)
-
-Present a compact menu (≤4 options) — always including **Keep current scope** — with each option naming **which lens(es) turn up**, **expected payoff**, and **extra cost/risk**. Put your single recommended option first and **stop**.
-
-## 4. Lock the brief & hand off
-
-Once the user chooses, output one concise **Reframed Brief** (goal & stretch target, rawest inputs & instruments, outside judge, imported cross-field method if chosen, and explicit out-of-scope guardrails). Then hand off cleanly:
-- Open design branches still unsettled → suggest `grill-me`
-- Implementation / architecture work → suggest `feature`
-- Empirical optimization / research → suggest `lab` or `deep lab`
+1. **Decode.** Say in two or three plain lines what the user wants to be able to do, which limits are real, and which premise or term you'd correct. Then keep going. Ask first only if two readings would lead to different results and research can't settle it.
+2. **Dig in parallel.** Give each agent one distinct question and the user's original words, and tell at least one to interpret those words before seeing your reading. Use different providers where the project's account rules allow, otherwise fresh subagents. Pick the angles that could change the answer:
+   - **Bigger lever**: what happens after this task, and would a different goal or a lasting system beat the one-off?
+   - **Expert depth**: what would a top specialist check, using primary sources, raw data and real tools?
+   - **Other fields**: strip the problem to its mechanism and find who solves that elsewhere. Bring back the technique, never a persona.
+3. **Follow the surprises.** Run another round on whatever would most change the recommendation. Stop when more digging is unlikely to change it.
+4. **Try to break it.** Have an agent that didn't produce the recommendation attack its key claims against sources, data or a cheap test. The user can't spot a confident mistake outside their own field, so say what survived, what is a guess and what went unchecked.
+5. **Return one decision.** Recommend one path, with up to two alternatives including the original scope, and the connection the user probably hadn't seen. Record the choice as a **Reframed Brief**: goal, inputs, outside judge and what's out of scope. Hand off to `feature` or `lab`. Use `grill-me` only when asked.

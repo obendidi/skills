@@ -11,7 +11,7 @@ Stay read-only through planning. Agree on the behavior that must survive the cha
 
 Read the affected code, callers, tests and repository conventions. For shared contracts, find all consumers and caches, including those relying on wire formats, tokenizers or vocabularies. Check logs, usage or tickets for evidence of the problem. Flag missing evidence or a broken existing pattern.
 
-Carry forward confirmed decisions, including an agreed brief from `ambition` or `grill-me`. If the request would silently reverse one, ask which to keep before editing. Honor explicit overrides. Batch unresolved choices that change the implementation, with a recommended default for each. Skip questions answered by the code or user.
+Carry forward confirmed decisions, including an agreed brief from `ambition` or `grill-me`. If the request would silently reverse one, ask which to keep before editing. Honor explicit overrides. Settle technical choices yourself and note them in the plan. Batch the ones that change what the user gets or risks, with a recommended default for each. Skip questions answered by the code or user.
 
 ## Agree on a plan
 

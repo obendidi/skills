@@ -24,7 +24,7 @@ Try asking your agent to “use quick to reproduce the rounding bug, fix it and 
 
 | When you need to… | Use |
 | --- | --- |
-| Question the goal before settling on a plan | [ambition](skills/ambition/SKILL.md) |
+| Turn a rough idea into a researched recommendation | [ambition](skills/ambition/SKILL.md) |
 | Check a diff for bugs, missing tests and unnecessary changes | [review](skills/review/SKILL.md) |
 | Get independent critiques of a plan or change | [council](skills/council/SKILL.md) |
 | Open a pull request or follow checks and reviews | [pr](skills/pr/SKILL.md) |
