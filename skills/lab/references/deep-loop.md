@@ -49,9 +49,9 @@ Print the resolved absolute `LAB_DIR` in the coordinator thread so any resumed r
 
 ## 3. Seats, Effort Pacing & Quota Failover
 
-- **Seats & peer-flagship rotation**: Select seats per `council` § Seats (fallback if absent: 1 top-generation flagship per distinct model family at `high` effort; never pad with older or fast/mini tiers). When a provider exposes multiple **peer top-tier flagships**, **rotate peer variants across rounds** so both get exercised, and use a second peer flagship to fill quota-vacated seats.
+- **Seats & peer-flagship rotation**: Select seats per `council` § Seats (fallback if absent: 1 top-generation flagship per distinct model family at `high` effort, `medium` on Claude Opus 5.6; never pad with older or fast/mini tiers). When a provider exposes multiple **peer top-tier flagships**, **rotate peer variants across rounds** so both get exercised, and use a second peer flagship to fill quota-vacated seats.
 - **Progressive effort escalation (pace quota, save big guns for stalls)**:
-  - **Cruise (Phase 0 & normal rounds)**: Run child delegates at **`high` effort with nested orchestration off** (e.g. Claude `effort: "high"`, `ultracode: false`; Codex `reasoningEffort: "high"`; Antigravity `thought_level: "high"`).
+  - **Cruise (Phase 0 & normal rounds)**: Run child delegates at **`high` effort with nested orchestration off** (e.g. Claude Opus 5.6 `effort: "medium"`, `ultracode: false`; Codex `reasoningEffort: "high"`; Antigravity `thought_level: "high"`).
   - **Big guns (Stalls only)**: Escalate child delegates to **`xhigh` effort** (still keeping `ultracode: false` on all child seats so they never spawn nested subagents) **only** on the automated stall-breaker (Section 6) and the round immediately following a plateau. Reserve `max` / `ultra` / `ultrathink` for explicit user requests.
 - **Quota / rate-limit failover (`3 → 2 → 1`)**: Unless the user pinned a specific provider/model, on quota/`429` failure record `<provider>@<round>` in `cooled_down_providers` (retry after 2 rounds for transient rate limits; skip permanently on hard cap exhaustion), log a 1-line note in `ledger.tsv`, and re-dispatch the hypothesis to a healthy provider or peer flagship (`3 → 2 → 1`; pause only if all providers are exhausted).
 - **Network routing**: Assign web/paper searches only to delegates with network access (e.g. Antigravity's built-in `research` subagent is offline — route external angles to cross-provider or network-enabled subagents, and give offline subagents local codebase/profiler angles).
@@ -132,5 +132,5 @@ Before promoting `lab/<slug>` (Step 6 of [`SKILL.md`](../SKILL.md)):
 
 ## 8. Host Tips for Unattended Multi-Hour Runs
 
-- **T3 Code**: Pace the coordinator thread at `high` effort (e.g. `effort: "high"` or `medium` + `ultracode: true` on Claude, `high` on Codex, `/goal` or `high` on Antigravity) — avoid `max`/`ultra` on multi-round coordinators so usage limits last the full run. If the coordinator hits a quota cap mid-run, switch the thread's provider/model and say `"resume deep lab"`.
+- **T3 Code**: Pace the coordinator thread at `high` effort (e.g. `medium` on Claude Opus 5.6, optionally with `ultracode: true`, `high` on Codex, `/goal` or `high` on Antigravity) — avoid `max`/`ultra` on multi-round coordinators so usage limits last the full run. If the coordinator hits a quota cap mid-run, switch the thread's provider/model and say `"resume deep lab"`.
 - **Standalone CLIs**: Pair `"run deep lab on ..."` with your CLI's long-horizon mode (`/goal` in Antigravity/Codex, `ultracode` or `/loop` in Claude Code) for unattended overnight runs.

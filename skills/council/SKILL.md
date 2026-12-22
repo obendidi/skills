@@ -11,7 +11,7 @@ Independent review by strong models from different providers, applying the `revi
 
 ### Multi-provider (when available)
 
-- **Default (`council` or `council of 2`, 2 seats)**: two top-generation flagships from distinct model families at `high` effort, at least one from a provider that did not author the change (if only one non-author provider is available, pair it with a fresh same-provider subagent). Never duplicate a family across providers or pad with older/smaller tiers. In T3 Code, resolve via `orchestrator_capabilities` and launch read-only `delegate_task` seats in parallel.
+- **Default (`council` or `council of 2`, 2 seats)**: two top-generation flagships from distinct model families at `high` effort (`medium` on Claude Opus 5.6; levels don't carry over between models, so retest after an upgrade), at least one from a provider that did not author the change (if only one non-author provider is available, pair it with a fresh same-provider subagent). Never duplicate a family across providers or pad with older/smaller tiers. In T3 Code, resolve via `orchestrator_capabilities` and launch read-only `delegate_task` seats in parallel.
 - **`council of 3` or named seats**: 1 flagship per distinct model family (Claude, Codex, Antigravity), or exactly the seats the user names. Only when the user asks.
 - **`fast council` / `cheap council`**: mid-tier fast models across 2–3 providers for routine PRs when flagship latency/cost is unnecessary.
 - **Unavailable / quota-limited providers**: if the user pinned a provider or model, report it instead of substituting. Otherwise, on quota/`429`, fill with a peer flagship from a healthy provider (or drop cleanly to 2 seats / single-provider fallback, noting the degradation in 1 line).

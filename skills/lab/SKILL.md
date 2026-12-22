@@ -39,7 +39,7 @@ Build or name **one fast, runnable command** (failing test, replay script, curl,
 Generate falsifiable hypotheses (`If X, changing Y produces Z`), as many as the mechanism suggests, often 2–5, rooted in the underlying mechanism and hard invariants — include at least one structural change alongside incremental tweaks. Show the ranked list to the user (don't block if they are AFK or in Deep mode).
 
 Isolate each experiment from the committed control (or current frontier commit in Deep mode). Run experiments in parallel only when they are independent and each eval takes minutes, not seconds: every delegate re-reads the same context, so fast evals are cheaper run yourself in sequence.
-- **Parallel worktrees**: select seats per `council` § Seats (fallback: 1 flagship per distinct provider at `high` effort) and launch worktrees (`delegate_task` with `isolation: "worktree"` in T3 Code; `Agent` with `isolation: "worktree"` in Claude Code). Give each seat a **distinct hypothesis** (never duplicate prompts).
+- **Parallel worktrees**: select seats per `council` § Seats (fallback: 1 flagship per distinct provider at `high` effort, `medium` on Claude Opus 5.6) and launch worktrees (`delegate_task` with `isolation: "worktree"` in T3 Code; `Agent` with `isolation: "worktree"` in Claude Code). Give each seat a **distinct hypothesis** (never duplicate prompts).
 - **Sequential or single-provider**: test distinct hypotheses via sequential `git worktree` checkouts from the same base SHA, or fresh subagent worktrees; state single-provider mode when it applies.
 - Pass the exact eval command and require a short reply: hypothesis, commit/diff summary (`+added/-removed`), command run, raw output/numbers, and lesson learned.
 

@@ -68,4 +68,5 @@ Before finishing, inspect the rendered UI in a browser when tools are available:
 - **Effective contrast**: verify body text (`>= 4.5:1`), large text (`>= 3:1`), controls, and focus rings against their actual rendered background (translucent layers, hover tints, gradients, images) rather than inferring from token names.
 - **Layout & numbers**: confirm single-line headers, aligned numeric columns (`tabular-nums`), visible keyboard focus, zero horizontal overflow, and zero clipped text.
 - **State & form recovery**: exercise reachable loading, empty, error, and form recovery paths (invalid input → fix → blur/submit → leave and revisit) so stale error markers do not linger.
+- **Outside critique (new screens and redesigns)**: once it works, have a fresh subagent that didn't build it critique the rendered screens, then fix the worst problems. Two rounds at most; skip it for small polish.
 - **Honest coverage**: separate code checks from rendered inspection, and state any unchecked themes, viewports, or states explicitly.
