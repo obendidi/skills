@@ -13,7 +13,7 @@ try:
 except ImportError:
     yaml = None
 
-CORE_WORKFLOW_SKILLS = {"ambition", "quick", "feature", "lab", "review", "council", "pr"}
+CORE_WORKFLOW_SKILLS = {"ambition", "feature", "lab", "review", "council", "pr"}
 MAX_CORE_LINES = 75
 MAX_LINE_CHARS = 700
 MAX_DESC_BYTES = 340

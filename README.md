@@ -2,7 +2,6 @@
 
 Pick a workflow by what you still need to learn.
 
-- **I know the fix.** [quick](skills/quick/SKILL.md) checks callers, makes the change and verifies it end to end.
 - **We need to agree on the design.** [feature](skills/feature/SKILL.md) finds affected callers and asks for approval on a short plan before editing.
 - **We need to find out what works.** [lab](skills/lab/SKILL.md) reproduces the problem and tests competing fixes against the same starting point.
 
@@ -13,12 +12,12 @@ For example, [Trackflow](https://github.com/obendidi/trackflow/pull/117) stretch
 Use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). To try one workflow, run this in the project where you need it.
 
 ```bash
-npx --yes skills@1.10.1 add obendidi/skills --skill quick
+npx --yes skills@1.10.1 add obendidi/skills --skill feature
 ```
 
 Choose your agent when prompted. Repeat `--skill` to select more skills. Omit it to browse the collection. Add `-g` to make your selection available across projects. For Antigravity, pass `-a antigravity` explicitly.
 
-Try asking your agent to “use quick to reproduce the rounding bug, fix it and run the ledger tests.” Each skill includes its own instructions. You can also [read them online](https://skills.sh/obendidi/skills).
+Try asking your agent to “use feature to plan the schema change and migrate all callers.” Each skill includes its own instructions. You can also [read them online](https://skills.sh/obendidi/skills).
 
 ## Other tasks
 
@@ -30,8 +29,7 @@ Try asking your agent to “use quick to reproduce the rounding bug, fix it and 
 | Open a pull request or follow checks and reviews | [pr](skills/pr/SKILL.md) |
 | Extract text or classify files with a local model | [local-llm](skills/local-llm/SKILL.md) |
 | Build or inspect a web interface | [ui-workbench](skills/ui-workbench/SKILL.md) |
-| Write a README, proposal or changelog | [plain-writing](skills/plain-writing/SKILL.md) |
-| Turn an engineering result into an article | [editorial-writing](skills/editorial-writing/SKILL.md) |
+| Write a README, PR, proposal, changelog, or technical blog post | [plain-writing](skills/plain-writing/SKILL.md) |
 
 Lab and council can use multiple providers in T3 Code. Their instructions also cover running with one provider.
 
