@@ -14,7 +14,7 @@ Falsification-driven loop for uncharted problems, hard bugs, and performance or 
 
 ## 1. Question card & budget
 
-Inherit any `ambition` Reframed Brief or finished `grill-me` decisions (map raw inputs/instruments to Gate 0 and outside judge to Signal/Step 6 holdout). State briefly before fanning out:
+Inherit any `ambition` Reframed Brief or confirmed prior decisions (map raw inputs/instruments to Gate 0 and outside judge to Signal/Step 6 holdout). State briefly before fanning out:
 - **Decision**: what choice or fix this informs.
 - **Signal**: the exact metric or red/green symptom and acceptance threshold.
 - **Control**: base commit SHA and baseline measurement.

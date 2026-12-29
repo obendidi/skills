@@ -54,7 +54,7 @@ Define tokens once in CSS variables (`:root` + `.dark`) and map them via Tailwin
 
 ## 5. UI Copy
 
-- Every word in the UI must earn its place. Cut helper paragraphs, caveats, login/welcome slogan walls, and hype verbs (`elevate`, `supercharge`, `unleash`, `streamline`, `empower`, `unlock`, `transform`).
+- Every word in the UI must earn its place. Cut helper paragraphs, caveats, login/welcome slogan walls, and marketing/hype verbs.
 - **Zero context leakage**: audit every string through the user's eyes — never leak build tools, prompt constraints (`"100% client-side WASM"` on an internal tool), internal briefs, backend queue mechanics (`"in the queue"`), or raw DB field/enum names (`relation: known` → `"known people"`) into UI copy.
 - Write from the user's perspective in active voice: `"Save changes"`, not `"Submit"`. Keep verbs consistent across the flow (`"Publish"` button → `"Published"` toast). If a button needs an adjacent sentence to explain it, fix the button label and delete the hint; never label a disabled button with an instruction (`[Select items to import]`).
 - Treat empty and error states as direction, not mood: state plainly what happened and the next action to fix it. No apologies, no vague errors, no `→` tacked onto buttons, and no em-dash clutter.

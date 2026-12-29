@@ -20,7 +20,7 @@ class LintSkillsTests(unittest.TestCase):
     def test_catches_frontmatter_link_and_line_budget(self):
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
-            sdir = t / "skills" / "quick"
+            sdir = t / "skills" / "feature"
             sdir.mkdir(parents=True)
             lines = ["---", "name: wrong", "description: ok", "---"] + ["x"] * 80 + ["[broken](missing.md)"]
             (sdir / "SKILL.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
